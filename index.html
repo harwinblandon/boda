@@ -43,7 +43,7 @@ button{background:none;border:0;cursor:pointer}
 
 /* ---------- Lienzo y el hilo ---------- */
 .lienzo{position:relative;padding:0 34px}
-#hilo{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#hilo{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
 #hilo path{fill:none;stroke:var(--hilo);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 #punta{fill:var(--hilo);filter:drop-shadow(0 0 3px rgba(176,148,106,.7))}
 
@@ -224,11 +224,17 @@ function construir(){
     lado = x; y = tb; n++;
   });
   // El hilo vuelve al centro, se anuda y llega al logo
-  // Llega justo a la cima del lazo del monograma (≈55 % del ancho, 3 % del alto del logo)
-  const logo = $("logo"), lx = (W - logo.offsetWidth) / 2 + logo.offsetWidth * .552, ly = top(logo) + logo.offsetHeight * .03;
-  const s = lx > lado ? 1 : -1;
-  P.push(...lazada((lado + W/2) / 2, (y + ly) / 2 - 20, 24, s), [lx - 14, ly - 40], [lx, ly]);
-  finY = ly;
+  // Al final el hilo entra por la cima del lazo del monograma y recorre su trazo fino
+  // (calcado del logo, en coordenadas del viewBox 190 80 1110 940) hasta la base de la H.
+  const logo = $("logo"), k = logo.offsetWidth / 1110;
+  const lx0 = (W - logo.offsetWidth) / 2, ly0 = top(logo);
+  const enLogo = ([x, y]) => [lx0 + (x - 190) * k, ly0 + (y - 80) * k];
+  const LAZO = [[705,-40],[772,92],[802.7,109.2],[844.1,122.1],[870.7,152.4],[881.7,197.3],[875.8,239.3],
+    [859.0,281.2],[836.6,316.4],[818.7,341.0],[796.7,361.3],[762.8,387.9],[722.8,412.9],[672.2,440.0],[634.0,462.1],
+    [591.7,492.6],[554.9,529.6],[527.6,571.3],[513.4,607.4]].map(enLogo);
+  // Última lazada sobre la entrada: el hilo sale hacia la izquierda, se curva y entra suave a la cima del lazo
+  P.push(...lazada(LAZO[0][0] + 40, LAZO[0][1] - 110, 22, -1), ...LAZO);
+  finY = enLogo([802.7, 109.2])[1];
   traza.setAttribute("d", curva(P));
   largo = traza.getTotalLength();
   traza.style.strokeDasharray = largo;
@@ -245,7 +251,7 @@ function largoHasta(y){
 }
 function avanzar(inmediato){
   const meta = scrollY + innerHeight * .68;
-  objetivo = largoHasta(meta);
+  objetivo = scrollY + innerHeight >= document.documentElement.scrollHeight - 4 ? largo : largoHasta(meta);
   // El texto aparece cuando el lector llega (no espera a que el hilo lo alcance)
   document.querySelectorAll(".tramo:not(.visto)").forEach(t => {
     if (t.id === "portada") return;
