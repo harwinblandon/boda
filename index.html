@@ -100,7 +100,10 @@ body.andando .sigue{opacity:0}
 
 /* Cierre */
 .cierre{text-align:center;padding-bottom:calc(16vh + env(safe-area-inset-bottom))}
-.cierre .logo{width:min(220px,62vw);margin:0 auto 36px}
+.anillo{width:250px;height:250px;margin:0 auto 26px;display:grid;place-items:center}
+.anillo img{width:150px;display:block}
+.nombres-fin{display:block;width:min(230px,64vw);margin:0 auto}
+.cierre .fecha-fin{font:500 12px/1 var(--display);letter-spacing:.38em;color:var(--tinta);margin:14px 0 40px;padding-left:.45em}
 .cierre p{font:italic 400 19px/1.5 var(--serif);color:var(--suave)}
 
 @media (prefers-reduced-motion: reduce){
@@ -153,7 +156,9 @@ body.andando .sigue{opacity:0}
   </section>
 
   <section class="tramo cierre" id="cierre">
-    <img class="logo" id="logo" src="logo/logo-negro.svg" alt="Harwin &amp; Estefania · 16.01.27">
+    <div class="anillo"><img id="logo" src="logo/monograma-negro.svg" alt="H&amp;E"></div>
+    <img class="nombres-fin" src="logo/nombres-negro.svg" alt="Harwin &amp; Estefania">
+    <p class="fecha-fin">16 · 01 · 27</p>
     <p>Gracias por ser parte de este hilo.</p>
   </section>
 </main>
@@ -224,17 +229,20 @@ function construir(){
     lado = x; y = tb; n++;
   });
   // El hilo vuelve al centro, se anuda y llega al logo
-  // Al final el hilo entra por la cima del lazo del monograma y recorre su trazo fino
-  // (calcado del logo, en coordenadas del viewBox 190 80 1110 940) hasta la base de la H.
-  const logo = $("logo"), k = logo.offsetWidth / 1110;
-  const lx0 = (W - logo.offsetWidth) / 2, ly0 = top(logo);
-  const enLogo = ([x, y]) => [lx0 + (x - 190) * k, ly0 + (y - 80) * k];
-  const LAZO = [[705,-40],[772,92],[802.7,109.2],[844.1,122.1],[870.7,152.4],[881.7,197.3],[875.8,239.3],
-    [859.0,281.2],[836.6,316.4],[818.7,341.0],[796.7,361.3],[762.8,387.9],[722.8,412.9],[672.2,440.0],[634.0,462.1],
-    [591.7,492.6],[554.9,529.6],[527.6,571.3],[513.4,607.4]].map(enLogo);
-  // Última lazada sobre la entrada: el hilo sale hacia la izquierda, se curva y entra suave a la cima del lazo
-  P.push(...lazada(LAZO[0][0] + 40, LAZO[0][1] - 110, 22, -1), ...LAZO);
-  finY = enLogo([802.7, 109.2])[1];
+  // Al final el hilo baja, rodea el monograma con un círculo y termina cerrándolo, como un anillo.
+  const logo = $("logo"), k = logo.offsetWidth / 690;
+  const cx = (W - logo.offsetWidth) / 2 + (750 - 405) * k, cy = top(logo) + (437 - 90) * k;
+  const R = 495 * k;
+  // Llega por arriba desde su costado, entra tangente a la cima y da una vuelta y un poco más,
+  // cerrándose apenas hacia adentro para que el final pase junto al inicio, como un anillo.
+  const d = lado > cx ? 1 : -1;
+  P.push([cx + d * R * 1.15, (y + cy - R) / 2 + 20], [cx + d * R * .75, cy - R - 16], [cx + d * R * .3, cy - R - 2]);
+  const vuelta = 2 * Math.PI + .55;
+  for (let t = 0; t <= vuelta + 1e-6; t += Math.PI / 10) {
+    const a = -Math.PI / 2 - d * t, r = R - t / vuelta * 6;
+    P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  finY = cy - R;
   traza.setAttribute("d", curva(P));
   largo = traza.getTotalLength();
   traza.style.strokeDasharray = largo;
