@@ -101,8 +101,8 @@ body.andando .sigue{opacity:0}
 /* Cierre */
 .cierre{text-align:center;padding-bottom:calc(16vh + env(safe-area-inset-bottom))}
 .anillo{width:250px;height:250px;margin:0 auto 26px;display:grid;place-items:center}
-.anillo img{width:150px;display:block}
-.nombres-fin{display:block;width:min(230px,64vw);margin:0 auto}
+.anillo img{width:150px;aspect-ratio:690/700;display:block}
+.nombres-fin{display:block;width:min(230px,64vw);aspect-ratio:1060/57;margin:0 auto}
 .cierre .fecha-fin{font:500 12px/1 var(--display);letter-spacing:.38em;color:var(--tinta);margin:14px 0 40px;padding-left:.45em}
 .cierre p{font:italic 400 19px/1.5 var(--serif);color:var(--suave)}
 
@@ -231,7 +231,7 @@ function construir(){
   // El hilo vuelve al centro, se anuda y llega al logo
   // Al final el hilo baja, rodea el monograma con un círculo y termina cerrándolo, como un anillo.
   const logo = $("logo"), k = logo.offsetWidth / 690;
-  const cx = (W - logo.offsetWidth) / 2 + (750 - 405) * k, cy = top(logo) + (437 - 90) * k;
+  const cx = (W - logo.offsetWidth) / 2 + (750 - 405) * k, cy = top(logo) + (420 - 90) * k;
   const R = 495 * k;
   // Llega por arriba desde su costado, entra tangente a la cima y da una vuelta y un poco más,
   // cerrándose apenas hacia adentro para que el final pase junto al inicio, como un anillo.
@@ -279,6 +279,9 @@ function cuadro(){
 addEventListener("scroll", () => { avanzar(); document.body.classList.toggle("andando", scrollY > 20); }, { passive: true });
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(construir, 150); });
 document.fonts.ready.then(() => { construir(); requestAnimationFrame(cuadro); });
+// Si algo cambia de tamaño después (imágenes, fuentes), el hilo se vuelve a trazar
+addEventListener("load", construir);
+if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(construir, 100); }).observe($("lienzo"));
 if (quieto) document.querySelectorAll(".tramo").forEach(t => t.classList.add("visto"));
 </script>
 </body>
