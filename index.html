@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Una invitación para ti</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Con mucho cariño.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Una invitación para ti">
+<meta property="og:description" content="Con mucho cariño.">
+<meta property="og:image" content="https://harwinblandon.github.io/boda/invitacion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fdfcf9">
 <link rel="icon" href="logo/monograma-negro.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,277 +20,447 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   El hilo · invitación a la boda por la iglesia · 16.01.2027
-   Un solo hilo fino se desprende del monograma, acompaña la
-   lectura dibujándose al deslizar y vuelve a anudarse en el H&E.
+   Boda por la iglesia · 16.01.2027
+   Portada cubierta de nubes que se despejan soplando, agitando
+   o deslizando el dedo; luego hojas que se pasan tocando.
    ========================================================= */
 :root{
   --fondo:#fdfcf9;
   --tinta:#1c1a18;
   --suave:#6f685f;
-  --linea:#d9cfc0;
-  --hilo:#b0946a;
+  --linea:#d6ccbd;
   --serif:"Newsreader", Georgia, serif;
   --display:"Bodoni Moda", "Didot", serif;
   --ui:"Instrument Sans", system-ui, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--fondo);color:var(--tinta);font:400 18px/1.62 var(--serif);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
-/* Papel de algodón (el mismo de la invitación de testigos) */
+body{min-height:100svh;background:var(--fondo);color:var(--tinta);
+  font:400 18px/1.62 var(--serif);-webkit-font-smoothing:antialiased}
+/* Papel de algodón */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .32 .3 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.055' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 -2.6 0 0 0 .085'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 85% 75% at 50% 45%, #ffffff 0%, #fdfcf9 55%, #f5f1e9 100%)}
+/* Marco suave de tarjeta */
+body::after{content:"";position:fixed;inset:12px;pointer-events:none;border-radius:2px;z-index:10;
+  box-shadow:inset 0 0 0 1px rgba(150,128,96,.22), inset 0 0 0 5px rgba(255,255,255,.6), inset 0 0 0 6px rgba(150,128,96,.1)}
 p,h1,h2{text-wrap:pretty}
-button,input{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [hidden]{display:none!important}
 
-/* ---------- Lienzo y el hilo ---------- */
-.lienzo{position:relative;padding:0 34px}
-#hilo{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
-#hilo path{fill:none;stroke:var(--hilo);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
-#punta{fill:var(--hilo);filter:drop-shadow(0 0 3px rgba(176,148,106,.7))}
+/* ---------- Hojas ---------- */
+.page{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:88px 30px calc(96px + env(safe-area-inset-bottom))}
+.page:not(.on){display:none}
+.page > .cuerpo{width:100%;max-width:340px}
+.page.on > .cuerpo{animation:llega .9s cubic-bezier(.2,.7,.2,1) both}
+.page.atras.on > .cuerpo{animation-name:vuelve}
+@keyframes llega{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes vuelve{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.toca{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-/* ---------- Secciones ---------- */
-.tramo{position:relative;max-width:340px;margin:0 auto;padding:14vh 0}
-.tramo.der{text-align:right}
-.tramo > *{opacity:0;transform:translateY(10px);filter:blur(3px);
-  transition:opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1.2s ease}
-.tramo.visto > *{opacity:1;transform:none;filter:none}
-.tramo.visto > :nth-child(2){transition-delay:.18s}
-.tramo.visto > :nth-child(3){transition-delay:.36s}
-.tramo.visto > :nth-child(4){transition-delay:.54s}
-.tramo.visto > :nth-child(5){transition-delay:.72s}
-
-/* Portada */
-.portada{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:0 0 12vh;max-width:none}
-.portada > *{opacity:1;transform:none;filter:none}
-.portada .mono{width:74px;margin-top:44px}
-.portada small{font:400 13px/1 var(--ui);letter-spacing:.02em;color:var(--suave)}
-.portada h1{font:italic 500 27px/1.25 var(--display);font-variation-settings:"opsz" 30;margin:10px 0 0;text-wrap:balance}
-.sigue{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;
-  font:italic 400 15px/1 var(--serif);color:var(--suave);transition:opacity .8s}
-body.andando .sigue{opacity:0}
+.cabeza{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;
+  padding:calc(26px + env(safe-area-inset-top)) 0 0;pointer-events:none;transition:opacity .4s}
+.cabeza .foil{width:36px}
+.pie{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px calc(20px + env(safe-area-inset-bottom));font:400 13px/1 var(--ui);color:var(--suave);transition:opacity .4s}
+.pie .atras{width:44px;height:44px;display:grid;place-items:center;font:400 20px/1 var(--serif)}
+.pie .num{font:italic 400 15px/1 var(--display);font-variation-settings:"opsz" 14;letter-spacing:.04em}
+.pie .sigue{min-width:44px;text-align:right;padding:14px 4px}
+body:not(.leyendo) .cabeza, body:not(.leyendo) .pie{opacity:0;pointer-events:none}
+body:not(.leyendo) .pie *{pointer-events:none}
 
 /* Tipografía */
-.dulce{font:italic 400 21px/1.5 var(--serif);color:var(--tinta)}
+.dulce{font:italic 400 22px/1.5 var(--serif)}
 .grande{font:italic 500 clamp(28px,8vw,33px)/1.2 var(--display);font-variation-settings:"opsz" 40;text-wrap:balance}
-.nombres{font:500 15px/1 var(--display);letter-spacing:.32em;text-transform:uppercase;margin:22px 0 0}
-.tramo p + p{margin-top:.9em}
-.grande + p{margin-top:1.1em}
-.rotulo{font:italic 400 16px/1 var(--serif);color:var(--suave);margin-bottom:14px}
+.cuerpo p + p{margin-top:.9em}
+.grande + p{margin-top:1.1em!important}
+.rotulo{font:italic 400 16px/1 var(--serif);color:var(--suave);margin-bottom:16px}
+.nombres{font:500 14px/1 var(--display);letter-spacing:.32em;text-transform:uppercase;margin-top:22px!important}
+.nombres + p{margin-top:22px!important}
 
 /* Fecha */
 .dia{font:italic 400 19px/1 var(--serif);color:var(--suave)}
-.numero{font:500 64px/1 var(--display);font-variation-settings:"opsz" 96;margin:10px 0 6px;letter-spacing:-.01em}
-.mes{font:italic 500 26px/1.1 var(--display);font-variation-settings:"opsz" 30}
-.hora{margin-top:16px;font-size:16px;color:var(--suave)}
+.numero{font:500 66px/1 var(--display);font-variation-settings:"opsz" 96;margin-top:12px!important}
+.mes{font:italic 500 26px/1.15 var(--display);font-variation-settings:"opsz" 30;margin-top:6px!important}
+.hora{color:var(--suave);margin-top:18px!important}
 
 /* Lugar */
-.lugar b{display:block;font:italic 500 22px/1.3 var(--display);font-variation-settings:"opsz" 28;text-wrap:balance}
-.lugar .abierta{margin-top:18px;font:italic 400 18px/1.5 var(--serif)}
-.lugar span{display:block;margin-top:8px;color:var(--suave);font-size:17px}
+.iglesia{font:italic 500 23px/1.3 var(--display);font-variation-settings:"opsz" 28;text-wrap:balance}
+.sede{color:var(--suave);margin-top:8px!important}
+.abierta{font-style:italic;margin-top:26px!important;padding-top:20px;border-top:1px solid var(--linea)}
 
 /* Enlaces y botones */
-.enlaces{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
-.der .enlaces{justify-content:flex-end}
-.enlaces a,.link{font:400 14px/1.4 var(--ui);color:var(--tinta);text-decoration:underline;text-underline-offset:5px;
+.enlaces{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:24px}
+.enlaces a{font:400 14px/1.4 var(--ui);color:var(--tinta);text-decoration:underline;text-underline-offset:5px;
   text-decoration-color:var(--linea);padding:8px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:15px 28px;border-radius:999px;
-  background:var(--tinta);color:#fbf8f3;font:500 15px/1 var(--ui);letter-spacing:.01em;transition:opacity .25s, transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:15px 30px;border-radius:999px;
+  background:var(--tinta);color:#fbf8f3;font:500 15px/1 var(--ui);letter-spacing:.01em;text-decoration:none;
+  transition:opacity .25s, transform .15s}
 .btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.3;cursor:default}
+.btn.claro{background:none;color:var(--tinta);box-shadow:0 0 0 1px var(--tinta) inset}
+.link{font:400 14px/1.4 var(--ui);color:var(--suave);text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:var(--linea);padding:10px 2px}
 
-/* Cierre */
-.cierre{text-align:center;padding-bottom:calc(16vh + env(safe-area-inset-bottom))}
-.anillo{width:250px;height:250px;margin:0 auto 26px;display:grid;place-items:center}
-.anillo img{width:150px;aspect-ratio:690/700;display:block}
-.nombres-fin{display:block;width:min(230px,64vw);aspect-ratio:1060/57;margin:0 auto}
-.cierre .fecha-fin{font:500 12px/1 var(--display);letter-spacing:.38em;color:var(--tinta);margin:14px 0 40px;padding-left:.45em}
-.cierre p{font:italic 400 19px/1.5 var(--serif);color:var(--suave)}
-
-@media (prefers-reduced-motion: reduce){
-  .tramo > *{opacity:1;transform:none;filter:none;transition:none}
+/* Brillo metalizado del monograma */
+.foil{position:relative;display:block}
+.foil > img{width:100%;display:block}
+.foil > i{display:none}
+@supports ((mask-image:url(x.svg)) or (-webkit-mask-image:url(x.svg))){
+  .foil.on > img{opacity:0}
+  .foil.on > i{display:block;position:absolute;inset:0;
+    -webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;
+    background:var(--metal);background-size:260% 260%;
+    background-position:calc(var(--fx,.5) * 100%) calc(var(--fy,.5) * 100%)}
 }
+:root{--metal:linear-gradient(115deg,#141312 0%,#141312 42%,#36322e 46%,#857e75 49%,#d6cfc4 50%,#857e75 51%,#36322e 54%,#141312 58%,#141312 100%)}
+
+/* ---------- Portada con nubes ---------- */
+#p0{padding-top:calc(40px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.portada{text-align:center;display:flex;flex-direction:column;align-items:center}
+.portada small{font:italic 400 16px/1 var(--serif);color:var(--suave)}
+.portada h1{font:italic 500 clamp(28px,8vw,34px)/1.2 var(--display);font-variation-settings:"opsz" 40;margin-top:10px;text-wrap:balance;position:relative;z-index:4}
+.portada .mono{width:128px;margin:44px 0 46px}
+#p0.on > .cuerpo{animation:none}  /* sin transformación: así el nombre y los botones quedan por encima de las nubes */
+#nubes{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none}
+.ui{position:relative;z-index:4;min-height:150px;display:flex;flex-direction:column;align-items:center;transition:opacity .9s}
+.ui.ida{opacity:0;pointer-events:none}
+.ui .msg{font:italic 400 21px/1.4 var(--serif)}
+.ui .btn{margin-top:22px}
+.ui .pista{font:400 12px/1.5 var(--ui);letter-spacing:.03em;color:var(--suave);margin-top:16px}
+.medidor{width:140px;height:1px;background:var(--linea);margin:20px auto 0;position:relative}
+.medidor i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--tinta);transition:width .2s}
+#abrir{position:relative;z-index:4;margin-top:-150px;opacity:0;transition:opacity 1.2s ease .3s}
+#abrir.ya{opacity:1}
+
+/* ---------- Cierre ---------- */
+.fin{text-align:center}
+.fin .logo{width:min(210px,60vw);margin:0 auto 34px}
+.fin p{font:italic 400 20px/1.5 var(--serif)}
+.fin .link{margin-top:26px}
+
+/* ---------- Generador ---------- */
+.gen label{display:block;font:500 12px/1 var(--ui);letter-spacing:.04em;color:var(--suave);margin:18px 0 7px}
+.gen input[type=text]{width:100%;font:400 16px/1.5 var(--serif);color:var(--tinta);background:#fff;
+  border:1px solid var(--linea);border-radius:3px;padding:10px 12px}
+.gen .check{display:flex;gap:10px;align-items:center;font:400 15px/1.4 var(--ui);margin-top:14px;letter-spacing:0;color:var(--tinta)}
+.gen h2{font:italic 500 26px/1.2 var(--display)}
+.gen .ayuda{font:400 13px/1.5 var(--ui);color:var(--suave);margin-top:6px}
+.gen .salida{margin-top:22px;padding-top:18px;border-top:1px solid var(--linea)}
+.gen code{display:block;word-break:break-all;font:400 12px/1.5 ui-monospace,monospace;color:var(--suave);margin-bottom:14px}
+.gen .fila{display:flex;flex-wrap:wrap;gap:10px}
+.gen .acciones{margin-top:26px}
+
+@media (prefers-reduced-motion:reduce){ .page.on > .cuerpo{animation:none} }
 </style>
 </head>
 <body>
-<main class="lienzo" id="lienzo">
-  <svg id="hilo" aria-hidden="true"><path id="traza"/><circle id="punta" r="2.2"/></svg>
 
-  <section class="tramo portada" id="portada">
+<header class="cabeza"><span id="monoCabeza"></span></header>
+
+<!-- Portada: el monograma está cubierto de nubes -->
+<section class="page on" id="p0">
+  <canvas id="nubes"></canvas>
+  <div class="cuerpo portada">
     <small>Para</small>
     <h1 id="nombre">ti</h1>
-    <img class="mono" id="mono" src="logo/monograma-negro.svg" alt="H&E">
-    <div class="sigue">Sigue el hilo</div>
-  </section>
+    <div class="mono" id="monoPortada"></div>
+    <div class="ui" id="ui">
+      <p class="msg" id="msg">Agita tu celular con fuerza<br>para despejar el cielo</p>
+      <button class="btn" id="empezar">Empezar</button>
+      <div class="pista" id="pista"></div>
+    </div>
+    <button class="btn" id="abrir" hidden>Abrir</button>
+  </div>
+</section>
 
-  <section class="tramo izq" data-lado="der">
-    <p class="dulce">Mucho antes de conocernos, Dios ya estaba tejiendo nuestra historia.</p>
-    <p class="dulce">Puntada a puntada, sin prisa, con amor.</p>
-  </section>
+<!-- I -->
+<section class="page toca" id="p1">
+  <div class="cuerpo">
+    <p class="dulce">Mucho antes de conocernos, Dios ya estaba escribiendo nuestra historia.</p>
+    <p class="dulce">Sin prisa, en Su tiempo perfecto y con amor.</p>
+  </div>
+</section>
 
-  <section class="tramo der" data-lado="izq">
-    <h2 class="grande">Hoy ese hilo nos lleva a&nbsp;decirnos&nbsp;«sí».</h2>
+<!-- II -->
+<section class="page toca" id="p2">
+  <div class="cuerpo">
+    <h2 class="grande">Hoy esa historia nos lleva a decirnos «sí».</h2>
     <p class="nombres">Harwin &amp; Estefania</p>
-    <p style="margin-top:22px">Con la bendición de Dios, queremos que estés con nosotros el día en que uniremos nuestras vidas en matrimonio.</p>
-  </section>
+    <p>Con la bendición de Dios, queremos que <span data-p="estén">estés</span> con nosotros el día en que uniremos nuestras vidas en matrimonio.</p>
+  </div>
+</section>
 
-  <section class="tramo izq" data-lado="der">
+<!-- III · Fecha -->
+<section class="page toca" id="p3">
+  <div class="cuerpo">
     <p class="dia">Sábado</p>
     <p class="numero">16</p>
     <p class="mes">de enero de 2027</p>
-    <p class="hora" id="hora">A las 3:00 de la tarde</p>
-    <div class="enlaces"><a id="agendar" href="#" target="_blank" rel="noopener">Guardar en mi calendario</a></div>
-  </section>
+    <p class="hora">A las 3:00 de la tarde</p>
+    <div class="enlaces">
+      <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+      <a id="ics" href="#">Calendario del celular</a>
+    </div>
+  </div>
+</section>
 
-  <section class="tramo der lugar" data-lado="izq">
+<!-- IV · Lugar -->
+<section class="page toca" id="p4">
+  <div class="cuerpo">
     <p class="rotulo">La ceremonia</p>
-    <b>Iglesia de Dios Ministerial de Jesucristo Internacional</b>
-    <span>Sede Norte · Armenia, Quindío</span>
-    <p class="abierta">Las puertas estarán abiertas para ti y para los&nbsp;tuyos.</p>
-    <div class="enlaces"><a id="mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a></div>
-  </section>
+    <p class="iglesia">Iglesia de Dios Ministerial de Jesucristo Internacional</p>
+    <p class="sede">Sede Norte · Armenia, Quindío</p>
+    <div class="enlaces"><a id="mapa" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <p class="abierta">Las puertas estarán abiertas para <span data-p="ustedes y los suyos">ti y para los tuyos</span>.</p>
+  </div>
+</section>
 
-  <section class="tramo izq" data-lado="der">
+<!-- V · Vestimenta -->
+<section class="page toca" id="p5">
+  <div class="cuerpo">
     <p class="rotulo">Para ese día</p>
-    <h2 class="grande">Vístete con elegancia y con el corazón dispuesto.</h2>
-    <p>Será un momento de adoración en la casa de Dios; te sugerimos un atuendo elegante y reverente.</p>
-  </section>
+    <h2 class="grande"><span data-p="Vístanse">Vístete</span> con elegancia y con el corazón dispuesto.</h2>
+    <p>Será un momento de adoración en la casa de Dios; <span data-p="les">te</span> sugerimos un atuendo elegante y reverente.</p>
+  </div>
+</section>
 
-  <section class="tramo cierre" id="cierre">
-    <div class="anillo"><img id="logo" src="logo/monograma-negro.svg" alt="H&amp;E"></div>
-    <img class="nombres-fin" src="logo/nombres-negro.svg" alt="Harwin &amp; Estefania">
-    <p class="fecha-fin">16 · 01 · 27</p>
-    <p>Gracias por ser parte de este hilo.</p>
-  </section>
-</main>
+<!-- VI · Cierre -->
+<section class="page" id="p6">
+  <div class="cuerpo fin">
+    <div class="logo" id="logoFin"></div>
+    <p>Gracias por ser parte de nuestra historia.</p>
+    <button class="link" id="releer">Volver a leer</button>
+  </div>
+</section>
+
+<!-- Generador: ?generar -->
+<section class="page" id="p-gen">
+  <div class="cuerpo gen">
+    <h2>Crear una invitación</h2>
+    <label for="gN">Nombre, como lo llaman ustedes</label>
+    <input type="text" id="gN" placeholder="Ej.: Andrés y Camila · Tía Rosa · Familia Gómez">
+    <label class="check"><input type="checkbox" id="gP"> Son varias personas (el texto les habla en plural)</label>
+    <div class="acciones"><button class="btn" id="gCrear">Crear enlace</button></div>
+    <div class="salida" id="gSalida" hidden>
+      <code id="gLink"></code>
+      <div class="fila">
+        <a class="btn" id="gWa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button class="btn claro" id="gCopiar">Copiar enlace</button>
+        <a class="btn claro" id="gVer" target="_blank" rel="noopener">Ver</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <button class="atras" id="atras" aria-label="Hoja anterior">←</button>
+  <span class="num" id="num"></span>
+  <button class="sigue" id="sigue">Toca para seguir</button>
+</footer>
 
 <script>
 /* ---------- Configuración ---------- */
 const CONFIG = {
+  novios: "Harwin & Estefania",
+  monograma: "logo/monograma-negro.svg",
+  logo: "logo/logo-negro.svg",
   lugar: "Iglesia de Dios Ministerial de Jesucristo Internacional, Sede Norte, Armenia, Quindío"
 };
+
 const $ = id => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+const nb = s => s.replace(/ (\S{1,3}) /g, " $1 ");
+const foil = (src, alt) => `<span class="foil on" style="--m:url('${esc(src)}')"><img src="${esc(src)}" alt="${esc(alt)}"><i></i></span>`;
 
-/* ---------- Invitado: ?i=<base64 {n: nombre}> ---------- */
-let inv = { n: "" };
-try { if (qs.get("i")) inv = Object.assign(inv, b64d(qs.get("i"))); } catch(_) {}
-if (!qs.get("i")) inv = { n: "Andrés y Camila" };   // vista de prueba
-if (inv.n) $("nombre").textContent = inv.n;
+/* ---------- Monogramas con brillo ---------- */
+$("monoCabeza").innerHTML = foil(CONFIG.monograma, "H&E");
+$("monoPortada").innerHTML = foil(CONFIG.monograma, "H&E");
+$("logoFin").innerHTML = foil(CONFIG.logo, CONFIG.novios + " · 16.01.27");
 
-/* ---------- Calendario y mapa ---------- */
-$("agendar").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
-  encodeURIComponent("Boda de Harwin & Estefania") + "&dates=20270116T200000Z/20270116T220000Z&location=" + encodeURIComponent(CONFIG.lugar);
-$("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lugar);
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tx = .5, ty = .5, fx = -.2, fy = .5, ultimo = -1e9, destello = -1e9;
+const lim = v => Math.max(-.25, Math.min(1.25, v));
+addEventListener("deviceorientation", e => { if (e.gamma == null) return; tx = lim(.5 - e.gamma / 40); ty = lim(.5 - (e.beta - 45) / 70); ultimo = performance.now(); });
+addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; tx = lim(1.1 - e.clientX / innerWidth * 1.2); ty = lim(1 - e.clientY / innerHeight); ultimo = performance.now(); });
+function brillo(t){
+  let x, y; const activo = t - ultimo < 2500, s = (t - destello) / 1300;
+  if (s >= 0 && s < 1) { const k = s*s*(3-2*s); x = 1.25 - k*1.5; y = .5; fx = x; fy = y; }
+  else if (activo) { x = tx; y = ty; }
+  else { const p = (t % 7000) / 7000; x = p < .3 ? 1.25 - (p / .3) * 1.5 : -.25; y = .5; if (p < .02) fx = x; }
+  fx += (x - fx) * .09; fy += (y - fy) * .09;
+  document.documentElement.style.setProperty("--fx", fx.toFixed(4));
+  document.documentElement.style.setProperty("--fy", fy.toFixed(4));
+  requestAnimationFrame(brillo);
+}
+if (!quieto) requestAnimationFrame(brillo);
+
+const base = location.origin + location.pathname;
+
+if (qs.has("generar")) {
+  /* =========================== Generador =========================== */
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-gen"));
+  let link = "";
+  $("gCrear").onclick = () => {
+    const n = $("gN").value.trim();
+    if (!n) { $("gN").focus(); return; }
+    const p = $("gP").checked;
+    link = base + "?i=" + b64e(p ? { n, p: 1 } : { n });
+    $("gLink").textContent = link; $("gVer").href = link;
+    $("gWa").href = "https://wa.me/?text=" + encodeURIComponent(n + ", tenemos una invitación muy especial para " + (p ? "ustedes" : "ti") + " 🤍\n" + link);
+    $("gSalida").hidden = false;
+  };
+  $("gCopiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(link); $("gCopiar").textContent = "¡Copiado!"; setTimeout(() => $("gCopiar").textContent = "Copiar enlace", 1600); } catch(_) {}
+  };
+} else {
+  /* =========================== Invitación =========================== */
+  let D = {};
+  try { if (qs.get("i")) D = b64d(qs.get("i")); } catch(_) {}
+  if (!qs.get("i")) D = { n: "Andrés y Camila", p: 1 };   // vista de prueba
+  if (D.n) $("nombre").textContent = D.n;
+  if (D.p) document.querySelectorAll("[data-p]").forEach(s => s.textContent = s.dataset.p);
+  document.querySelectorAll(".cuerpo > p").forEach(p => { if (!p.querySelector("span")) p.textContent = nb(p.textContent); });
+
+  /* Hojas */
+  const hojas = ["p1", "p2", "p3", "p4", "p5", "p6"];
+  const romanos = ["I", "II", "III", "IV", "V", "VI"];
+  let actual = "p0";
+  function ir(id, atras = false){
+    document.querySelectorAll(".page").forEach(p => { p.classList.toggle("on", p.id === id); p.classList.toggle("atras", atras); });
+    actual = id;
+    const i = hojas.indexOf(id);
+    document.body.classList.toggle("leyendo", i >= 0);
+    if (i >= 0) { $("num").textContent = romanos[i]; $("sigue").style.visibility = i < hojas.length - 1 ? "visible" : "hidden"; }
+    scrollTo(0, 0);
+  }
+  const siguiente = () => { const i = hojas.indexOf(actual); if (i >= 0 && i < hojas.length - 1) ir(hojas[i + 1]); };
+  const anterior = () => { const i = hojas.indexOf(actual); ir(i > 0 ? hojas[i - 1] : "p0", true); };
+  document.querySelectorAll(".page.toca").forEach(p => p.addEventListener("click", e => { if (!e.target.closest("a")) siguiente(); }));
+  $("sigue").onclick = siguiente;
+  $("atras").onclick = anterior;
+  $("releer").onclick = () => ir("p1", true);
+  addEventListener("keydown", e => { if (e.key === "ArrowRight") siguiente(); if (e.key === "ArrowLeft" && hojas.includes(actual)) anterior(); });
+  $("abrir").onclick = () => { destello = performance.now(); ir("p1"); };
+
+  /* Calendario y mapa · 3:00 a 5:00 p. m. hora de Colombia (UTC−5) */
+  const evento = "Boda de " + CONFIG.novios;
+  $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(evento) +
+    "&dates=20270116T200000Z/20270116T220000Z&location=" + encodeURIComponent(CONFIG.lugar);
+  $("ics").onclick = e => {
+    e.preventDefault();
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//HE//Boda//ES","BEGIN:VEVENT",
+      "UID:boda-he-20270116@redhb.com","DTSTAMP:20261223T000000Z",
+      "DTSTART:20270116T200000Z","DTEND:20270116T220000Z",
+      "SUMMARY:" + evento, "LOCATION:" + CONFIG.lugar.replace(/,/g, "\\,"), "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "boda-16-enero-2027.ics"; a.click();
+  };
+  $("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lugar);
+
+  nubes();
+}
 
 /* =========================================================
-   EL HILO
-   Se calcula una curva suave (Catmull-Rom) que pasa por un costado
-   de cada tramo, cruza entre ellos —a veces con una lazada— y se
-   dibuja según el desplazamiento.
+   NUBES: agitar el celular con fuerza para despejar el monograma
+   (inclinarlo no cuenta; en computador, sin sensor, se deslizan con el mouse)
    ========================================================= */
-const svg = $("hilo"), traza = $("traza"), punta = $("punta");
-let largo = 0, ys = [], dibujado = 0, objetivo = 0, finY = 0;
-const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches || qs.has("todo");
+function nubes(){
+  const cv = $("nubes"), portada = $("p0"), g = cv.getContext("2d");
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  let W, H, bolas = [], avance = 0, visto = 0, listo = false, sensor = false, deslizar = false;
 
-function curva(P){
-  let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
-  for (let i = 0; i < P.length - 1; i++) {
-    const p0 = P[i-1] || P[i], p1 = P[i], p2 = P[i+1], p3 = P[i+2] || p2;
-    const c1 = [p1[0] + (p2[0]-p0[0])/6, p1[1] + (p2[1]-p0[1])/6];
-    const c2 = [p2[0] - (p3[0]-p1[0])/6, p2[1] - (p3[1]-p1[1])/6];
-    d += `C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  function medir(){
+    W = cv.width = cv.clientWidth * dpr; H = cv.height = cv.clientHeight * dpr;
+    const r = $("monoPortada").getBoundingClientRect(), cr = portada.getBoundingClientRect();
+    const cx = (r.left - cr.left + r.width / 2) * dpr, cy = (r.top - cr.top + r.height / 2) * dpr, s = r.width * dpr;
+    let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+    bolas = Array.from({length: 120}, () => {
+      const a = azar() * Math.PI * 2, d = Math.sqrt(azar()) * s * .75;
+      return { x: cx + Math.cos(a) * d * 1.25, y: cy + Math.sin(a) * d * .95, r: s * (.18 + azar() * .3),
+               a, sale: s * (1.5 + azar() * 1.7), fase: azar() * 6.28, vel: .4 + azar() * .6 };
+    });
   }
-  return d;
-}
-// Lazada en medio de un cruce: s = +1 si el hilo va hacia la derecha
-function lazada(cx, cy, r, s){
-  return [[-1.5,-0.1],[-0.2,0.55],[0.75,0.15],[0.55,-0.75],[-0.25,-0.8],[-0.55,0.05],[0.1,0.9],[1.6,1.25]]
-    .map(([a,b]) => [cx + a*r*s, cy + b*r]);
-}
+  medir(); addEventListener("resize", medir);
+  document.fonts && document.fonts.ready.then(medir);
 
-function construir(){
-  const L = $("lienzo"), W = L.clientWidth, H = L.scrollHeight;
-  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const top = el => el.getBoundingClientRect().top + scrollY - L.getBoundingClientRect().top - scrollY;
-  const tramos = [...document.querySelectorAll(".tramo[data-lado]")];
-  const ancho = Math.min(340, W - 68), x0 = (W - ancho) / 2;
-  const izq = Math.max(16, x0 - 34), der = Math.min(W - 16, x0 + ancho + 34);
-  const mono = $("mono"), mb = top(mono) + mono.offsetHeight;
-  const P = [[W/2, mb + 14], [W/2 + 6, mb + 70]];
-  let lado = W/2, y = mb + 70, n = 0;
-  tramos.forEach(t => {
-    const ta = top(t) + t.offsetHeight * .14, tb = top(t) + t.offsetHeight * .86;
-    const x = t.dataset.lado === "izq" ? izq : der;
-    const midY = (y + ta) / 2, s = x > lado ? 1 : -1;
-    if (n % 2 === 1 && Math.abs(x - lado) > 60) P.push(...lazada((x + lado) / 2, midY, 22, s));
-    else P.push([(x + lado) / 2 + s * 10, midY]);
-    P.push([x, ta], [x + (x === izq ? 5 : -5), (ta + tb) / 2], [x, tb]);
-    lado = x; y = tb; n++;
-  });
-  // El hilo vuelve al centro, se anuda y llega al logo
-  // Al final el hilo baja, rodea el monograma con un círculo y termina cerrándolo, como un anillo.
-  const logo = $("logo"), k = logo.offsetWidth / 690;
-  const cx = (W - logo.offsetWidth) / 2 + (750 - 405) * k, cy = top(logo) + (420 - 90) * k;
-  const R = 495 * k;
-  // Llega por arriba desde su costado, entra tangente a la cima y da una vuelta y un poco más,
-  // cerrándose apenas hacia adentro para que el final pase junto al inicio, como un anillo.
-  const d = lado > cx ? 1 : -1;
-  P.push([cx + d * R * 1.15, (y + cy - R) / 2 + 20], [cx + d * R * .75, cy - R - 16], [cx + d * R * .3, cy - R - 2]);
-  const vuelta = 2 * Math.PI + .55;
-  for (let t = 0; t <= vuelta + 1e-6; t += Math.PI / 10) {
-    const a = -Math.PI / 2 - d * t, r = R - t / vuelta * 6;
-    P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  // Una sola nube pre-dibujada (sombra + cuerpo) que se reutiliza: rápido incluso en celulares sencillos
+  const molde = document.createElement("canvas"), T = 256; molde.width = T; molde.height = T * 1.25;
+  (() => { const m = molde.getContext("2d"), c = T / 2;
+    let gr = m.createRadialGradient(c, c * 1.25, 0, c, c * 1.25, c);
+    gr.addColorStop(0, "rgba(190,183,174,.28)"); gr.addColorStop(1, "rgba(190,183,174,0)");
+    m.fillStyle = gr; m.fillRect(0, 0, T, T * 1.25);
+    gr = m.createRadialGradient(c * .85, c * .8, 0, c, c, c);
+    gr.addColorStop(0, "rgba(255,255,255,.95)"); gr.addColorStop(.3, "rgba(254,253,251,.75)"); gr.addColorStop(.65, "rgba(252,250,247,.3)"); gr.addColorStop(1, "rgba(250,248,244,0)");
+    m.fillStyle = gr; m.beginPath(); m.arc(c, c, c, 0, 7); m.fill(); })();
+
+  function pintar(t){
+    visto += (avance - visto) * .06;
+    g.clearRect(0, 0, W, H);
+    const k = visto * visto * (3 - 2 * visto);
+    for (const b of bolas) {
+      const vaiven = Math.sin(t / 1800 * b.vel + b.fase) * 6 * dpr;
+      const x = b.x + vaiven + Math.cos(b.a) * b.sale * k;
+      const y = b.y + Math.sin(t / 2300 + b.fase) * 4 * dpr + Math.sin(b.a) * b.sale * k - k * 60 * dpr;
+      const r = b.r * (1 + k * .5), al = 1 - k;
+      if (al <= 0) continue;
+      g.globalAlpha = al; g.drawImage(molde, x - r, y - r, r * 2, r * 2.5);
+    }
+    g.globalAlpha = 1;
+    if ($("medidor")) $("medidor").style.width = Math.min(100, avance * 100) + "%";
+    if (avance >= 1 && !listo) terminar();
+    if (visto < .995) requestAnimationFrame(pintar); else cv.hidden = true;
   }
-  finY = cy - R;
-  traza.setAttribute("d", curva(P));
-  largo = traza.getTotalLength();
-  traza.style.strokeDasharray = largo;
-  ys = []; let m = -1e9;
-  for (let l = 0; l <= largo; l += 3) { m = Math.max(m, traza.getPointAtLength(l).y); ys.push(m); }
-  if (quieto) dibujado = largo;
-  avanzar(true);
+  requestAnimationFrame(pintar);
+
+  const empujar = v => { if (!listo) avance = Math.min(1, avance + v); };
+  // Agitar con fuerza: se usa la aceleración SIN gravedad, así inclinar el celular no despeja nada.
+  // Solo cuentan sacudidas fuertes (más de ~16 m/s²) y hace falta sostenerlas un par de segundos.
+  let filtro = null;
+  function agitar(e){
+    let a = e.acceleration, x, y, z;
+    if (a && a.x != null) { x = a.x; y = a.y; z = a.z; }
+    else {                                   // sin ese dato: se resta la gravedad con un filtro
+      const G = e.accelerationIncludingGravity; if (!G || G.x == null) return;
+      filtro = filtro ? { x: filtro.x * .9 + G.x * .1, y: filtro.y * .9 + G.y * .1, z: filtro.z * .9 + G.z * .1 } : { x: G.x, y: G.y, z: G.z };
+      x = G.x - filtro.x; y = G.y - filtro.y; z = G.z - filtro.z;
+    }
+    sensor = true;
+    const fuerza = Math.hypot(x, y, z);
+    if (fuerza > 16) empujar(Math.min(.022, (fuerza - 16) / 500));
+  }
+  // Computador (sin sensor de movimiento): deslizar el mouse o el dedo sobre las nubes
+  let px = null, py = null;
+  cv.addEventListener("pointermove", e => { if (!deslizar) return; if (px != null) empujar(Math.hypot(e.clientX - px, e.clientY - py) / 2000); px = e.clientX; py = e.clientY; });
+  cv.addEventListener("pointerleave", () => px = null);
+  cv.addEventListener("pointerup", () => px = null);
+
+  $("empezar").onclick = async () => {
+    $("empezar").hidden = true;
+    try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch(_) {}
+    addEventListener("devicemotion", agitar);
+    $("msg").innerHTML = "¡Agita fuerte!";
+    $("pista").innerHTML = `<div class="medidor"><i id="medidor"></i></div>`;
+    // Si en un momento no llega ningún dato del sensor, es un computador: se permite deslizar
+    setTimeout(() => { if (!sensor) { deslizar = true; $("msg").innerHTML = "Desliza el mouse sobre las nubes"; } }, 1500);
+  };
+
+  function terminar(){
+    listo = true;
+    removeEventListener("devicemotion", agitar);
+    $("ui").classList.add("ida");
+    destello = performance.now() + 300;          // destello del monograma al descubrirse
+    $("abrir").hidden = false;
+    requestAnimationFrame(() => $("abrir").classList.add("ya"));
+  }
+  if (qs.has("despejado")) { avance = visto = 1; terminar(); }   // para revisar sin soplar
 }
-// Largo dibujado hasta la altura 'y' (búsqueda binaria en la altura máxima acumulada)
-function largoHasta(y){
-  let a = 0, b = ys.length - 1;
-  while (a < b) { const c = (a + b) >> 1; ys[c] < y ? a = c + 1 : b = c; }
-  return Math.min(largo, a * 3);
-}
-function avanzar(inmediato){
-  const meta = scrollY + innerHeight * .68;
-  objetivo = scrollY + innerHeight >= document.documentElement.scrollHeight - 4 ? largo : largoHasta(meta);
-  // El texto aparece cuando el lector llega (no espera a que el hilo lo alcance)
-  document.querySelectorAll(".tramo:not(.visto)").forEach(t => {
-    if (t.id === "portada") return;
-    const ref = t.id === "cierre" ? finY - 6 : t.offsetTop + t.offsetHeight * .2;
-    if (meta >= ref) t.classList.add("visto");
-  });
-  if (inmediato || quieto) dibujado = Math.max(dibujado, quieto ? largo : objetivo);
-}
-function cuadro(){
-  dibujado += (objetivo - dibujado) * .08;
-  traza.style.strokeDashoffset = largo - dibujado;
-  const p = traza.getPointAtLength(Math.max(0, dibujado));
-  punta.setAttribute("cx", p.x); punta.setAttribute("cy", p.y);
-  punta.style.opacity = dibujado > 2 && dibujado < largo - 2 ? 1 : 0;
-  requestAnimationFrame(cuadro);
-}
-addEventListener("scroll", () => { avanzar(); document.body.classList.toggle("andando", scrollY > 20); }, { passive: true });
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(construir, 150); });
-document.fonts.ready.then(() => { construir(); requestAnimationFrame(cuadro); });
-// Si algo cambia de tamaño después (imágenes, fuentes), el hilo se vuelve a trazar
-addEventListener("load", construir);
-if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(construir, 100); }).observe($("lienzo"));
-if (quieto) document.querySelectorAll(".tramo").forEach(t => t.classList.add("visto"));
 </script>
 </body>
 </html>
