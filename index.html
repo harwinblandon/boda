@@ -233,7 +233,8 @@ textarea:focus{border-color:#b9ac98}
       <p class="sede">Armenia Norte</p>
     </div>
     <div class="enlaces">
-      <a id="mapa" target="_blank" rel="noopener">Cómo llegar</a>
+      <a id="mapa" target="_blank" rel="noopener">Google Maps</a>
+      <a id="waze" target="_blank" rel="noopener">Waze</a>
       <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
       <a id="ics" href="#">Calendario del celular</a>
     </div>
@@ -305,6 +306,8 @@ const CONFIG = {
   monograma: "logo/monograma-negro.svg",
   logo: "logo/logo-negro.svg",
   lugar: "Iglesia de Dios Ministerial de Jesucristo Internacional, Sede Norte, Armenia, Quindío",
+  mapa: "https://maps.app.goo.gl/TnBEpWvTYdKqT6PZ7",   // ubicación exacta de la iglesia
+  coordenadas: "4.5579179,-75.6572535",
   web3formsKeys: ["df182ac7-4ce0-4682-93ce-2ff237538bc6", "874a77f0-5498-45e3-bd12-fbbd0d2dd413"]
 };
 
@@ -401,7 +404,8 @@ if (qs.has("generar")) {
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = "boda-16-enero-2027.ics"; a.click();
   };
-  $("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lugar);
+  $("mapa").href = CONFIG.mapa;
+  $("waze").href = "https://waze.com/ul?ll=" + CONFIG.coordenadas + "&navigate=yes";
 
   /* Respuesta: Por supuesto / No podré → mensaje opcional → correo a los dos */
   const clave = "boda-he-" + (qs.get("i") || "general").slice(-24);
