@@ -181,8 +181,7 @@ textarea:focus{border-color:#b9ac98}
     <div class="mono" id="monoPortada"></div>
     <div class="ui" id="ui">
       <p class="msg" id="msg">Agita tu celular con fuerza<br>para despejar el cielo</p>
-      <button class="btn" id="empezar">Empezar</button>
-      <div class="pista" id="pista"></div>
+      <div class="pista" id="pista"><div class="medidor"><i id="medidor"></i></div></div>
     </div>
     <button class="btn" id="abrir" hidden>Abrir</button>
     <button class="link saltar" id="saltar" hidden>Abrir sin agitar</button>
@@ -517,6 +516,7 @@ function nubes(){
       filtro = filtro ? { x: filtro.x * .9 + G.x * .1, y: filtro.y * .9 + G.y * .1, z: filtro.z * .9 + G.z * .1 } : { x: G.x, y: G.y, z: G.z };
       x = G.x - filtro.x; y = G.y - filtro.y; z = G.z - filtro.z;
     }
+    if (!sensor) $("msg").innerHTML = "Agita tu celular con fuerza<br>para despejar el cielo";   // ya llegan datos: no hace falta tocar
     sensor = true;
     const fuerza = Math.hypot(x, y, z);
     if (fuerza > 13) empujar(Math.min(.02, (fuerza - 13) / 500));
@@ -527,16 +527,23 @@ function nubes(){
   cv.addEventListener("pointerleave", () => px = null);
   cv.addEventListener("pointerup", () => px = null);
 
-  $("empezar").onclick = async () => {
-    $("empezar").hidden = true;
-    try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch(_) {}
-    addEventListener("devicemotion", agitar);
-    $("msg").innerHTML = "¡Agita fuerte!";
-    $("pista").innerHTML = `<div class="medidor"><i id="medidor"></i></div>`;
-    // Si en un momento no llega ningún dato del sensor, es un computador: se permite deslizar
-    const tactil = matchMedia("(pointer: coarse)").matches;
-    setTimeout(() => { if (!sensor) { deslizar = true; $("msg").innerHTML = tactil ? "Desliza el dedo sobre las nubes" : "Desliza el mouse sobre las nubes"; } }, 1500);
-  };
+  // Sin botón: el sensor se escucha desde que abre la página.
+  // En iPhone el permiso de movimiento solo se puede pedir tras un toque, así que el primer toque lo pide.
+  addEventListener("devicemotion", agitar);
+  const tactil = matchMedia("(pointer: coarse)").matches;
+  const respaldo = () => setTimeout(() => {
+    if (!sensor && !listo) { deslizar = true; $("msg").innerHTML = tactil ? "Desliza el dedo sobre las nubes" : "Desliza el mouse sobre las nubes"; }
+  }, 1500);
+  if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function") {
+    $("msg").innerHTML = "Toca la pantalla y agita<br>tu celular con fuerza";
+    const pedir = async () => {
+      removeEventListener("click", pedir, true);
+      try { await DeviceMotionEvent.requestPermission(); } catch(_) {}
+      $("msg").innerHTML = "Agita tu celular con fuerza<br>para despejar el cielo";
+      respaldo();
+    };
+    addEventListener("click", pedir, true);
+  } else respaldo();
 
   // Por si alguien no logra agitar lo suficiente: a los pocos segundos aparece "Abrir sin agitar"
   setTimeout(() => { if (!listo) { $("saltar").hidden = false; requestAnimationFrame(() => $("saltar").classList.add("ya")); } }, 9000);
