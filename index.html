@@ -135,6 +135,18 @@ body:not(.leyendo) .pie *{pointer-events:none}
 #abrir{position:relative;z-index:4;margin-top:-150px;opacity:0;transition:opacity 1.2s ease .3s}
 #abrir.ya{opacity:1}
 
+.remate{font:italic 500 25px/1.3 var(--display);font-variation-settings:"opsz" 30;text-wrap:balance;margin-top:1em!important}
+.dulce + .grande{margin-top:.6em}
+.donde{margin-top:28px;padding-top:20px;border-top:1px solid var(--linea)}
+.acciones{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:30px}
+textarea{width:100%;margin-top:24px;font:italic 400 18px/1.5 var(--serif);color:var(--tinta);background:rgba(255,255,255,.6);
+  border:1px solid var(--linea);border-radius:3px;padding:12px 14px;resize:vertical;outline:none}
+textarea:focus{border-color:#b9ac98}
+.btn:disabled{opacity:.4}
+.estado{font:400 13px/1.5 var(--ui)!important;color:#8a4a3a;margin-top:14px}
+.saltar{position:relative;z-index:4;margin-top:10px;opacity:0;transition:opacity 1s}
+.saltar.ya{opacity:1}
+
 /* ---------- Cierre ---------- */
 .fin{text-align:center}
 .fin .logo{width:min(210px,60vw);margin:0 auto 34px}
@@ -173,65 +185,91 @@ body:not(.leyendo) .pie *{pointer-events:none}
       <div class="pista" id="pista"></div>
     </div>
     <button class="btn" id="abrir" hidden>Abrir</button>
+    <button class="link saltar" id="saltar" hidden>Abrir sin agitar</button>
   </div>
 </section>
 
 <!-- I -->
 <section class="page toca" id="p1">
   <div class="cuerpo">
-    <p class="dulce">Mucho antes de conocernos, Dios ya estaba escribiendo nuestra historia.</p>
-    <p class="dulce">Sin prisa, en Su tiempo perfecto y con amor.</p>
+    <h2 class="grande">Todo empezó con una coincidencia</h2>
+    <p class="dulce">que hacía parte de un plan perfecto…</p>
   </div>
 </section>
 
 <!-- II -->
 <section class="page toca" id="p2">
   <div class="cuerpo">
-    <h2 class="grande">Hoy esa historia nos lleva a decirnos «sí».</h2>
-    <p class="nombres">Harwin &amp; Estefania</p>
-    <p>Con la bendición de Dios, queremos que <span data-p="estén">estés</span> con nosotros el día en que uniremos nuestras vidas en matrimonio.</p>
+    <p class="dulce">…para que dos caminos que muchas veces se cruzaron, gracias a una promesa y a un instante que lo sacudió todo,</p>
+    <p class="remate">finalmente se encontraran nuestras manos.</p>
   </div>
 </section>
 
-<!-- III · Fecha -->
+<!-- III -->
 <section class="page toca" id="p3">
+  <div class="cuerpo">
+    <p class="dulce">Ahora tomamos la decisión más importante de nuestras vidas…</p>
+    <h2 class="grande">continuar el camino juntos.</h2>
+  </div>
+</section>
+
+<!-- IV -->
+<section class="page toca" id="p4">
+  <div class="cuerpo">
+    <p class="dulce">Y queremos que <span data-p="nos acompañen como testigos">nos acompañes como testigo</span></p>
+    <h2 class="grande">de un pacto de amor que asumimos ante Dios.</h2>
+    <p class="nombres">Harwin &amp; Estefania</p>
+  </div>
+</section>
+
+<!-- V · Fecha y lugar -->
+<section class="page toca" id="p5">
   <div class="cuerpo">
     <p class="dia">Sábado</p>
     <p class="numero">16</p>
     <p class="mes">de enero de 2027</p>
-    <p class="hora">A las 3:00 de la tarde</p>
+    <p class="hora">2:30 de la tarde</p>
+    <div class="donde">
+      <p class="iglesia">Iglesia de Dios Ministerial de Jesucristo Internacional</p>
+      <p class="sede">Armenia Norte</p>
+    </div>
     <div class="enlaces">
+      <a id="mapa" target="_blank" rel="noopener">Cómo llegar</a>
       <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
       <a id="ics" href="#">Calendario del celular</a>
     </div>
   </div>
 </section>
 
-<!-- IV · Lugar -->
-<section class="page toca" id="p4">
-  <div class="cuerpo">
-    <p class="rotulo">La ceremonia</p>
-    <p class="iglesia">Iglesia de Dios Ministerial de Jesucristo Internacional</p>
-    <p class="sede">Sede Norte · Armenia, Quindío</p>
-    <div class="enlaces"><a id="mapa" target="_blank" rel="noopener">Cómo llegar</a></div>
-    <p class="abierta">Las puertas estarán abiertas para <span data-p="ustedes y los suyos">ti y para los tuyos</span>.</p>
-  </div>
-</section>
-
-<!-- V · Vestimenta -->
-<section class="page toca" id="p5">
-  <div class="cuerpo">
-    <p class="rotulo">Para ese día</p>
-    <h2 class="grande"><span data-p="Vístanse">Vístete</span> con elegancia y con el corazón dispuesto.</h2>
-    <p>Será un momento de adoración en la casa de Dios; <span data-p="les">te</span> sugerimos un atuendo elegante y reverente.</p>
-  </div>
-</section>
-
-<!-- VI · Cierre -->
+<!-- VI · ¿Nos acompañas? -->
 <section class="page" id="p6">
+  <div class="cuerpo">
+    <h2 class="grande"><span data-p="¿Nos acompañan?">¿Nos acompañas?</span></h2>
+    <div class="acciones">
+      <button class="btn" id="si">Por supuesto</button>
+      <button class="link" id="no"><span data-p="No podremos">No podré</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- VII · Mensaje opcional -->
+<section class="page" id="p7">
+  <div class="cuerpo">
+    <h2 class="grande"><span data-p="¿Algo que quieran decirnos?">¿Algo que quieras decirnos?</span></h2>
+    <textarea id="palabras" rows="5" placeholder="Escribe aquí, si quieres…"></textarea>
+    <div class="acciones">
+      <button class="btn" id="enviar">Enviar</button>
+      <button class="link" id="omitir">Enviar sin mensaje</button>
+    </div>
+  </div>
+</section>
+
+<!-- Gracias -->
+<section class="page" id="p-gracias">
   <div class="cuerpo fin">
     <div class="logo" id="logoFin"></div>
-    <p>Gracias por ser parte de nuestra historia.</p>
+    <p id="graciasTxt"></p>
+    <p class="estado" id="estado" hidden></p>
     <button class="link" id="releer">Volver a leer</button>
   </div>
 </section>
@@ -267,7 +305,8 @@ const CONFIG = {
   novios: "Harwin & Estefania",
   monograma: "logo/monograma-negro.svg",
   logo: "logo/logo-negro.svg",
-  lugar: "Iglesia de Dios Ministerial de Jesucristo Internacional, Sede Norte, Armenia, Quindío"
+  lugar: "Iglesia de Dios Ministerial de Jesucristo Internacional, Sede Norte, Armenia, Quindío",
+  web3formsKeys: ["df182ac7-4ce0-4682-93ce-2ff237538bc6", "874a77f0-5498-45e3-bd12-fbbd0d2dd413"]
 };
 
 const $ = id => document.getElementById(id);
@@ -322,41 +361,42 @@ if (qs.has("generar")) {
   /* =========================== Invitación =========================== */
   let D = {};
   try { if (qs.get("i")) D = b64d(qs.get("i")); } catch(_) {}
-  if (!qs.get("i")) D = { n: "Andrés y Camila", p: 1 };   // vista de prueba
+  if (qs.has("prueba")) D = { n: "Andrés y Camila", p: 1 };   // vista de prueba
+  const plural = !!D.p, quien = (D.n || "").trim() || "Alguien sin nombre (enlace general)";
   if (D.n) $("nombre").textContent = D.n;
-  if (D.p) document.querySelectorAll("[data-p]").forEach(s => s.textContent = s.dataset.p);
+  if (plural) document.querySelectorAll("[data-p]").forEach(s => s.textContent = s.dataset.p);
   document.querySelectorAll(".cuerpo > p").forEach(p => { if (!p.querySelector("span")) p.textContent = nb(p.textContent); });
 
   /* Hojas */
-  const hojas = ["p1", "p2", "p3", "p4", "p5", "p6"];
-  const romanos = ["I", "II", "III", "IV", "V", "VI"];
+  const hojas = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"];
+  const romanos = ["I", "II", "III", "IV", "V", "VI", "VII"];
   let actual = "p0";
   function ir(id, atras = false){
     document.querySelectorAll(".page").forEach(p => { p.classList.toggle("on", p.id === id); p.classList.toggle("atras", atras); });
     actual = id;
     const i = hojas.indexOf(id);
     document.body.classList.toggle("leyendo", i >= 0);
-    if (i >= 0) { $("num").textContent = romanos[i]; $("sigue").style.visibility = i < hojas.length - 1 ? "visible" : "hidden"; }
+    if (i >= 0) { $("num").textContent = romanos[i]; $("sigue").style.visibility = i < 5 ? "visible" : "hidden"; }
     scrollTo(0, 0);
   }
-  const siguiente = () => { const i = hojas.indexOf(actual); if (i >= 0 && i < hojas.length - 1) ir(hojas[i + 1]); };
+  const siguiente = () => { const i = hojas.indexOf(actual); if (i >= 0 && i < 5) ir(hojas[i + 1]); };
   const anterior = () => { const i = hojas.indexOf(actual); ir(i > 0 ? hojas[i - 1] : "p0", true); };
   document.querySelectorAll(".page.toca").forEach(p => p.addEventListener("click", e => { if (!e.target.closest("a")) siguiente(); }));
   $("sigue").onclick = siguiente;
   $("atras").onclick = anterior;
   $("releer").onclick = () => ir("p1", true);
-  addEventListener("keydown", e => { if (e.key === "ArrowRight") siguiente(); if (e.key === "ArrowLeft" && hojas.includes(actual)) anterior(); });
+  addEventListener("keydown", e => { if (e.target.tagName === "TEXTAREA") return; if (e.key === "ArrowRight") siguiente(); if (e.key === "ArrowLeft" && hojas.includes(actual)) anterior(); });
   $("abrir").onclick = () => { destello = performance.now(); ir("p1"); };
 
-  /* Calendario y mapa · 3:00 a 5:00 p. m. hora de Colombia (UTC−5) */
+  /* Calendario y mapa · 2:30 a 4:30 p. m. hora de Colombia (UTC−5) */
   const evento = "Boda de " + CONFIG.novios;
   $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(evento) +
-    "&dates=20270116T200000Z/20270116T220000Z&location=" + encodeURIComponent(CONFIG.lugar);
+    "&dates=20270116T193000Z/20270116T213000Z&location=" + encodeURIComponent(CONFIG.lugar);
   $("ics").onclick = e => {
     e.preventDefault();
     const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//HE//Boda//ES","BEGIN:VEVENT",
-      "UID:boda-he-20270116@redhb.com","DTSTAMP:20261223T000000Z",
-      "DTSTART:20270116T200000Z","DTEND:20270116T220000Z",
+      "UID:boda-he-20270116@redhb.com","DTSTAMP:20261229T000000Z",
+      "DTSTART:20270116T193000Z","DTEND:20270116T213000Z",
       "SUMMARY:" + evento, "LOCATION:" + CONFIG.lugar.replace(/,/g, "\\,"), "END:VEVENT","END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
@@ -364,7 +404,53 @@ if (qs.has("generar")) {
   };
   $("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lugar);
 
+  /* Respuesta: Por supuesto / No podré → mensaje opcional → correo a los dos */
+  const clave = "boda-he-" + (qs.get("i") || "general").slice(-24);
+  let respuesta = null;
+  $("si").onclick = () => { respuesta = "si"; ir("p7"); };
+  $("no").onclick = () => { respuesta = "no"; ir("p7"); };
+  function enviar(campos){
+    const uno = key => {
+      const fd = new FormData();
+      fd.append("access_key", key); fd.append("from_name", "Invitación de boda");
+      Object.entries(campos).forEach(([k, v]) => fd.append(k, String(v)));
+      return fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } })
+        .then(r => r.json().then(j => j.success === true).catch(() => r.ok)).catch(() => null);
+    };
+    return Promise.all(CONFIG.web3formsKeys.map(uno)).then(rs => rs.includes(true) ? true : rs.includes(null) ? null : false);
+  }
+  function gracias(r, ok){
+    $("graciasTxt").textContent = r === "si"
+      ? (plural ? "¡Qué alegría! Los esperamos con todo el corazón." : "¡Qué alegría! Te esperamos con todo el corazón.")
+      : (plural ? "Los vamos a extrañar. Gracias por acompañarnos desde el corazón." : "Te vamos a extrañar. Gracias por acompañarnos desde el corazón.");
+    $("estado").hidden = ok !== false;
+    $("estado").textContent = "Tu respuesta no alcanzó a llegarnos. Cuéntanos por WhatsApp 🤍";
+    ir("p-gracias");
+  }
+  async function mandar(conMensaje){
+    const btn = $("enviar"); if (btn.disabled) return;
+    btn.disabled = true; $("omitir").disabled = true; btn.textContent = "Enviando…";
+    const texto = conMensaje ? $("palabras").value.trim() : "";
+    const req = enviar({
+      subject: respuesta === "si" ? "💍 " + quien + " " + (plural ? "nos acompañarán" : "nos acompañará") : "🤍 " + quien + " no " + (plural ? "podrán" : "podrá") + " asistir",
+      Invitado: quien, Respuesta: respuesta === "si" ? "Por supuesto" : "No podrá asistir",
+      Mensaje: texto || "(sin mensaje)",
+      Fecha: new Date().toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" })
+    });
+    const r = await Promise.race([req, new Promise(ok => setTimeout(() => ok("lento"), 3000))]);
+    try { localStorage.setItem(clave, JSON.stringify({ r: respuesta })); } catch(_) {}
+    btn.disabled = false; $("omitir").disabled = false; btn.textContent = "Enviar";
+    gracias(respuesta, r !== false);
+  }
+  $("enviar").onclick = () => mandar(true);
+  $("omitir").onclick = () => mandar(false);
+
+  /* ¿Ya respondió desde este celular? (&reiniciar lo borra) */
+  if (qs.has("reiniciar")) { try { localStorage.removeItem(clave); } catch(_) {} }
+  let previa = null; try { previa = JSON.parse(localStorage.getItem(clave)); } catch(_) {}
+
   nubes();
+  if (previa && previa.r) { gracias(previa.r, true); }
 }
 
 /* =========================================================
@@ -421,7 +507,7 @@ function nubes(){
 
   const empujar = v => { if (!listo) avance = Math.min(1, avance + v); };
   // Agitar con fuerza: se usa la aceleración SIN gravedad, así inclinar el celular no despeja nada.
-  // Solo cuentan sacudidas fuertes (más de ~16 m/s²) y hace falta sostenerlas un par de segundos.
+  // Solo cuentan sacudidas algo fuertes (más de ~13 m/s²) y hace falta sostenerlas un par de segundos.
   let filtro = null;
   function agitar(e){
     let a = e.acceleration, x, y, z;
@@ -433,7 +519,7 @@ function nubes(){
     }
     sensor = true;
     const fuerza = Math.hypot(x, y, z);
-    if (fuerza > 16) empujar(Math.min(.022, (fuerza - 16) / 500));
+    if (fuerza > 13) empujar(Math.min(.02, (fuerza - 13) / 500));
   }
   // Computador (sin sensor de movimiento): deslizar el mouse o el dedo sobre las nubes
   let px = null, py = null;
@@ -448,11 +534,17 @@ function nubes(){
     $("msg").innerHTML = "¡Agita fuerte!";
     $("pista").innerHTML = `<div class="medidor"><i id="medidor"></i></div>`;
     // Si en un momento no llega ningún dato del sensor, es un computador: se permite deslizar
-    setTimeout(() => { if (!sensor) { deslizar = true; $("msg").innerHTML = "Desliza el mouse sobre las nubes"; } }, 1500);
+    const tactil = matchMedia("(pointer: coarse)").matches;
+    setTimeout(() => { if (!sensor) { deslizar = true; $("msg").innerHTML = tactil ? "Desliza el dedo sobre las nubes" : "Desliza el mouse sobre las nubes"; } }, 1500);
   };
+
+  // Por si alguien no logra agitar lo suficiente: a los pocos segundos aparece "Abrir sin agitar"
+  setTimeout(() => { if (!listo) { $("saltar").hidden = false; requestAnimationFrame(() => $("saltar").classList.add("ya")); } }, 9000);
+  $("saltar").onclick = () => { avance = 1; };
 
   function terminar(){
     listo = true;
+    $("saltar").hidden = true;
     removeEventListener("devicemotion", agitar);
     $("ui").classList.add("ida");
     destello = performance.now() + 300;          // destello del monograma al descubrirse
