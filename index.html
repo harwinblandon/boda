@@ -191,16 +191,16 @@ textarea:focus{border-color:#b9ac98}
 <!-- I -->
 <section class="page toca" id="p1">
   <div class="cuerpo">
-    <h2 class="grande">Todo empezó con una coincidencia</h2>
-    <p class="dulce">que hacía parte de un plan perfecto…</p>
+    <p class="dulce">Lo que parecía una coincidencia</p>
+    <h2 class="grande">era parte de un plan perfecto.</h2>
   </div>
 </section>
 
 <!-- II -->
 <section class="page toca" id="p2">
   <div class="cuerpo">
-    <p class="dulce">…para que dos caminos que muchas veces se cruzaron, gracias a una promesa y a un instante que lo sacudió todo,</p>
-    <p class="remate">finalmente se encontraran nuestras manos.</p>
+    <p class="dulce">Dos caminos que se cruzaron muchas veces,<br>una promesa,<br>un instante que lo sacudió todo…</p>
+    <p class="remate">y, al fin, nuestras manos se encontraron.</p>
   </div>
 </section>
 
@@ -364,7 +364,7 @@ if (qs.has("generar")) {
   const plural = !!D.p, quien = (D.n || "").trim() || "Alguien sin nombre (enlace general)";
   if (D.n) $("nombre").textContent = D.n;
   if (plural) document.querySelectorAll("[data-p]").forEach(s => s.textContent = s.dataset.p);
-  document.querySelectorAll(".cuerpo > p").forEach(p => { if (!p.querySelector("span")) p.textContent = nb(p.textContent); });
+  document.querySelectorAll(".cuerpo > p, .cuerpo > h2").forEach(p => { if (!p.children.length) p.textContent = nb(p.textContent); });
 
   /* Hojas */
   const hojas = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"];
